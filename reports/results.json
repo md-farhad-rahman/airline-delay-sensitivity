@@ -1,0 +1,98 @@
+{
+ "validation_macro_f1": {
+  "trip_purpose_rule": 0.5292,
+  "logistic_regression": 0.5808,
+  "random_forest": 0.5728
+ },
+ "settings": {
+  "logistic_regression": {
+   "C": 0.1
+  },
+  "random_forest": {
+   "max_depth": 12,
+   "min_samples_leaf": 20
+  }
+ },
+ "chosen": "logistic_regression",
+ "test": {
+  "trip_purpose_rule": {
+   "accuracy": 0.531,
+   "macro_f1": 0.5284,
+   "f1_low": 0.582,
+   "f1_medium": 0.379,
+   "f1_high": 0.625,
+   "qwk": 0.4858
+  },
+  "logistic_regression": {
+   "accuracy": 0.5736,
+   "macro_f1": 0.5716,
+   "f1_low": 0.635,
+   "f1_medium": 0.41,
+   "f1_high": 0.67,
+   "qwk": 0.5812
+  },
+  "random_forest": {
+   "accuracy": 0.5683,
+   "macro_f1": 0.5697,
+   "f1_low": 0.611,
+   "f1_medium": 0.426,
+   "f1_high": 0.672,
+   "qwk": 0.5717
+  }
+ },
+ "train": {
+  "logistic_regression": {
+   "accuracy": 0.5815,
+   "macro_f1": 0.5791,
+   "f1_low": 0.646,
+   "f1_medium": 0.423,
+   "f1_high": 0.668,
+   "qwk": 0.5852
+  },
+  "random_forest": {
+   "accuracy": 0.588,
+   "macro_f1": 0.5885,
+   "f1_low": 0.631,
+   "f1_medium": 0.452,
+   "f1_high": 0.683,
+   "qwk": 0.5854
+  }
+ },
+ "test_accuracy_by": {
+  "q2_gender": {
+   "Female": 0.572,
+   "Male": 0.577,
+   "Other": 0.523,
+   "Prefer not to say": 0.552
+  },
+  "q1_age_band": {
+   "18-24": 0.539,
+   "25-34": 0.565,
+   "35-44": 0.592,
+   "45-54": 0.6,
+   "55-64": 0.576,
+   "65 or older": 0.551
+  }
+ },
+ "first_time_passengers_macro_f1": 0.5407,
+ "data": {
+  "respondents": 100000,
+  "removed": 4310,
+  "kept": 95690,
+  "train": 57414,
+  "validation": 19138,
+  "test": 19138,
+  "cronbach_alpha_train": 0.898,
+  "kappa_kmeans_vs_thirds_train": 0.93,
+  "group_shares_train": {
+   "Low": 0.346,
+   "High": 0.346,
+   "Medium": 0.307
+  }
+ },
+ "decision_weights": [
+  1.0,
+  1.05,
+  0.8
+ ]
+}

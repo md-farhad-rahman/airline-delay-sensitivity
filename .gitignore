@@ -1,0 +1,12 @@
+# Large generated data (recreate with: python scripts/generate_data.py)
+data/raw/delay_survey_raw_responses_100000.csv
+data/processed/
+# Trained model (recreate with: python scripts/train.py)
+models/*
+!models/.gitkeep
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+.DS_Store

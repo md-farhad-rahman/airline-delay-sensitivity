@@ -1,0 +1,6 @@
+{"q1_age_band": "25-34", "q3_work_type": "Employee", "q4_income": "$50,000-99,999", "q5_children": "No",
+ "q6_assistance": "No", "q7_trip_purpose": "Leisure or holiday", "q8_cabin_class": "Economy", "q9_free_change": "No",
+ "q10_who_paid": "I did", "q11_booking_lead": "More than 30 days", "q12_flight_length": "Under 2 hours",
+ "q13_domestic_intl": "Domestic", "q14_connection": "No", "q15_fixed_commitment": "No", "q16_party_size": "1",
+ "q17_departure_time": "9am-5pm", "q23_nothing_important": 1, "q23_miss_connection": 0, "q23_miss_event": 0,
+ "q23_extra_costs": 0, "q23_lost_pay": 0, "q24_someone_waiting": "No", "q25_plan_flexibility": 5}

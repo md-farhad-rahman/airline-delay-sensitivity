@@ -1,0 +1,55 @@
+Column,Meaning,Values,Role
+respondent_id,Synthetic respondent ID,R000001 to R100000,ID
+q1_age_band,Q1 Age,"18-24, 25-34, 35-44, 45-54, 55-64, 65 or older","Input, A profile"
+q2_gender,Q2 Gender,"Female, Male, Other, Prefer not to say",Fairness checks only
+q3_work_type,Q3 Work type,"Employee, Self-employed, Student, Retired, Other","Input, A profile"
+q4_income,Q4 Yearly household income,"Five bands from Under $25,000 to $200,000 or more; Prefer not to say (9.5%, more often for the top and bottom bands and age 65+)","Input, A profile (not at check-in)"
+q5_children,Q5 Travelling with children under 12,"Yes, No; blank where the cleaning step found a contradiction (travelling alone but with children)","Input, A profile"
+q6_assistance,Q6 Needs assistance at the airport,"Yes, No","Input, A profile"
+q7_trip_purpose,Q7 Main purpose of the trip,"Business, Leisure or holiday, Visiting friends or family, Study, Other","Input, B trip"
+q8_cabin_class,Q8 Cabin class,"Economy, Premium economy, Business, First","Input, B trip"
+q9_free_change,Q9 Ticket can be changed without a fee,"Yes, No, Not sure","Input, B trip"
+q10_who_paid,Q10 Who paid for the ticket,"I did, My employer, Someone else","Input, B trip"
+q11_booking_lead,Q11 Days booked before departure,"0-2 days, 3-7 days, 8-30 days, More than 30 days; 3.3% blank, more often when the employer paid","Input, B trip"
+q12_flight_length,Q12 Flight length,"Under 2 hours, 2-5 hours, Over 5 hours","Input, B trip"
+q13_domestic_intl,Q13 Domestic or international,"Domestic, International","Input, B trip"
+q14_connection,Q14 Connecting flight and time to connect,"No; Yes, less than 1 hour to connect; Yes, 1-2 hours; Yes, more than 2 hours","Input, B trip"
+q15_fixed_commitment,Q15 Fixed time commitment after landing,"Yes, No","Input, B trip"
+q16_party_size,Q16 People travelling with them,"0 (travelling alone, shown as None on the form), 1, 2-3, 4 or more","Input, B trip"
+q17_departure_time,Q17 Departure time,"Before 9am, 9am-5pm, After 5pm; 2.0% blank","Input, B trip"
+q18_flights_12m,Q18 Flights in the last 12 months,"0-1, 2-5, 6-12, 13 or more","Input, C history"
+q19_loyalty,Q19 Loyalty programme level,"No, Yes basic level, Yes silver level, Yes gold level or higher; 2.3% blank, mostly non-members","Input, C history"
+q20_delays_12m,Q20 Flights delayed over 30 minutes in last 12 months,"0, 1, 2-3, 4 or more","Input, C history"
+q21_longest_delay,Q21 Longest delay in last 12 months,"No delay, Under 1 hour, 1-3 hours, Over 3 hours; 1.9% blank, more often after several delays","Input, C history"
+q22_past_complaint,Q22 Complained or claimed after a past delay,"Yes, No, I had no delay; blank where the cleaning step found a contradiction with Q20","Input, C history"
+q23_nothing_important,Q23 A 2-hour delay would cost nothing important,"1 = ticked, 0 = not ticked; set to 0 by the cleaning step if another consequence is ticked","Input, D consequences"
+q23_miss_connection,Q23 Would miss a connection,"1 = ticked, 0 = not ticked; set to 0 by the cleaning step if Q14 says no connection","Input, D consequences"
+q23_miss_event,Q23 Would miss a meeting or event,"1 = ticked, 0 = not ticked","Input, D consequences"
+q23_extra_costs,"Q23 Would have extra costs (hotel, taxi, childcare)","1 = ticked, 0 = not ticked","Input, D consequences"
+q23_lost_pay,Q23 Would lose pay or work time,"1 = ticked, 0 = not ticked","Input, D consequences"
+q24_someone_waiting,Q24 Someone meeting them on landing,"Yes, No","Input, D consequences"
+q25_plan_flexibility,Q25 Flexibility of plans after landing,"1 very fixed to 5 very flexible; 2.0% blank, more often for age 65+","Input, D consequences"
+q26_wait_stress,Q26 Gets stressed waiting at an airport,1 strongly disagree to 5 strongly agree,"Analysis only, E attitudes"
+q27_updates_help,Q27 Clear updates make waiting easier,1 to 5; 1.5% blank,"Analysis only, E attitudes"
+q28_fare_vs_ontime,Q28 Lower fare vs arriving on time,1 lower fare to 5 arriving on time,"Analysis only, E attitudes"
+q29_accepted_delay,Q29 Delay accepted before becoming dissatisfied,"Under 15 minutes, 15-30 minutes, 30-60 minutes, 1-2 hours, 2-4 hours, Over 4 hours",Target question
+q30_sat_15min,Q30 Satisfaction if delayed 15 minutes,1 very dissatisfied to 7 very satisfied,Target question
+q30_sat_30min,Q30 Satisfaction if delayed 30 minutes,1 to 7,Target question
+q30_sat_60min,Q30 Satisfaction if delayed 1 hour,1 to 7,Target question
+q30_sat_120min,Q30 Satisfaction if delayed 2 hours,1 to 7,Target question
+q30_sat_240min,Q30 Satisfaction if delayed 4 hours,1 to 7,Target question
+q31_reaction_2h,Q31 Most likely reaction to a 2-hour delay,"Wait calmly, Ask staff for help, Complain to the airline, Claim compensation, Rebook or cancel the trip, Avoid this airline next time",Target question
+q32_ontime_importance,Q32 Importance of arriving on time for this trip,1 not important to 5 extremely important,Target question
+q33_extra_pay,Q33 Extra they would pay for a flight that is almost never late,"Nothing, Up to $10, $10-25, $25-50, More than $50",Target question
+quality_flag,Result of the data quality check,"ok; straight_liner (same answer across Q30 and all 1-5 scales); careless (4-hour satisfaction 3+ points above 15-minute, or more delays than flights). Only ok rows are modelled",Computed (cleaning)
+n_fixes,Number of contradictory answers corrected by the cleaning rules,0 to 4,Computed (cleaning)
+split,Which set the respondent is in,"train (60%), validation (20%), test (20%), removed (failed the quality checks)",Computed
+s_tolerance,Sub-score from Q29,0 to 100; under 15 min = 100 down to over 4 h = 0,Computed
+s_scenario,Sub-score from Q30,0 to 100; average of (7 - rating) / 6 x 100 over the 5 delays,Computed
+s_reaction,Sub-score from Q31,0 to 100; wait calmly = 0 up to avoid this airline = 100,Computed
+s_importance,Sub-score from Q32,0 to 100; (rating - 1) / 4 x 100,Computed
+s_pay,Sub-score from Q33,0 to 100; nothing = 0 up to more than $50 = 100,Computed
+dsi,Delay Sensitivity Index (DSI),0 to 100; 0.25 tolerance + 0.30 scenario + 0.20 reaction + 0.10 importance + 0.15 pay,Computed
+group_kmeans,Group from k-means (k = 3) on the five sub-scores,"Low, Medium, High (k-means centroids and thirds fitted on the training set only); blank for removed respondents",Computed
+group_tertile,Group from cutting delay_score into thirds,"Low, Medium, High (k-means centroids and thirds fitted on the training set only); blank for removed respondents",Computed check
+delay_group,"Final label (k-means, since it agrees with the thirds)","Low, Medium, High (k-means centroids and thirds fitted on the training set only); blank for removed respondents",Target for the model
