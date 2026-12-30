@@ -37,6 +37,8 @@ The random forest is no better and fits the training data more closely, so the s
 
 ## How to run
 
+New to Python or GitHub? Follow the [step-by-step PDF guide](docs/How-to-run-airline-delay-sensitivity.pdf), with pictures.
+
 ```bash
 pip install -r requirements.txt
 
